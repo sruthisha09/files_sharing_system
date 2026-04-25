@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="app-page">
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="app-eyebrow">Dashboard</p>
+                <h1>Your secure file center</h1>
+                <p class="header-copy">Manage uploads, download shared files, and control how your content moves.</p>
+            </div>
+            <div class="header-actions">
+                <a href="/upload" class="primary-button header-button">Upload File</a>
+                <a href="/shared" class="ghost-button">Shared Files</a>
+                <a href="/logout" class="ghost-button">Logout</a>
+            </div>
+        </header>
+
+        <section class="metrics-row">
+            <article class="metric-card">
+                <span class="metric-label">My files</span>
+                <strong>{{ my_files|length }}</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Shared with me</span>
+                <strong>{{ shared_files|length }}</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Quick access</span>
+                <strong>All in one place</strong>
+            </article>
+        </section>
+
+        <main class="content-grid">
+            <section class="panel">
+                <div class="section-heading">
+                    <h2>Your files</h2>
+                    <p>Everything you uploaded is listed here with instant actions.</p>
+                </div>
+
+                {% if my_files %}
+                <div class="file-list">
+                    {% for file in my_files %}
+                    <article class="file-card">
+                        <div>
+                            <h3>{{ file.filename }}</h3>
+                            <p>Owner: {{ file.owner }}{% if file.created_at %} - Added {{ file.created_at }}{% endif %}</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/download/{{ file.filename }}" class="action-chip">Download</a>
+                            <a href="/share/{{ file.id }}" class="action-chip">Share</a>
+                            <a href="/make_public/{{ file.id }}" class="action-chip">Public Link</a>
+                            <a href="/delete/{{ file.id }}" class="action-chip danger-chip">Delete</a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <h3>No files uploaded yet</h3>
+                    <p>Start by adding your first document to the workspace.</p>
+                    <a href="/upload" class="primary-button inline-button">Upload now</a>
+                </div>
+                {% endif %}
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <h2>Shared with you</h2>
+                    <p>Files other users have made available for your access.</p>
+                </div>
+
+                {% if shared_files %}
+                <div class="file-list">
+                    {% for file in shared_files %}
+                    <article class="file-card compact-card">
+                        <div>
+                            <h3>{{ file.filename }}</h3>
+                            <p>Shared access ready for download.</p>
+                        </div>
+                        <div class="card-actions">
+                            <a href="/download/{{ file.filename }}" class="action-chip">Download</a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty-state soft-empty">
+                    <h3>Nothing shared yet</h3>
+                    <p>When someone shares a file with you, it will appear here.</p>
+                </div>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

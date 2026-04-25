@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share File</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="app-page">
+    <div class="app-shell narrow-shell">
+        {% if message %}
+        <div class="toast-popup success-toast" id="share-toast" role="alert" aria-live="assertive">
+            <div class="toast-title">Share Successful</div>
+            <div class="toast-copy">{{ message }}</div>
+        </div>
+        <script>
+            window.addEventListener('load', function () {
+                const toast = document.getElementById('share-toast');
+                if (!toast) return;
+                setTimeout(function () {
+                    toast.classList.add('toast-hide');
+                }, 2600);
+            });
+        </script>
+        {% endif %}
+
+        <header class="app-header compact-header">
+            <div>
+                <p class="app-eyebrow">Access control</p>
+                <h1>Share this file</h1>
+                <p class="header-copy">Pick a user and grant them access from your secure workspace.</p>
+            </div>
+            <div class="header-actions">
+                <a href="/dashboard" class="ghost-button">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <section class="panel form-panel">
+            <div class="section-heading">
+                <h2>{{ file.filename }}</h2>
+                <p>Choose another user below to let them view and download this file.</p>
+            </div>
+
+            {% if error %}
+            <div class="inline-message error-message">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="stack-form">
+                <label for="username">Select user</label>
+                <select id="username" name="username">
+                    {% for user in users %}
+                    <option value="{{ user.username }}">{{ user.username }}</option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="primary-button inline-button">Share Access</button>
+            </form>
+
+            <div class="shared-users-block">
+                <h3>Users with access</h3>
+                {% if shared_usernames %}
+                <div class="shared-user-list">
+                    {% for username in shared_usernames %}
+                    <span class="user-badge">{{ username }}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="shared-users-empty">This file has not been shared with anyone yet.</p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</body>
+</html>

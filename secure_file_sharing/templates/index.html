@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure File Sharing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+<body class="home-page">
+    <div class="page-shell">
+        <header class="topbar">
+            <a href="/" class="brand">SecureShare</a>
+            <nav class="topbar-actions">
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/register" class="nav-button">Create Account</a>
+            </nav>
+        </header>
+
+        <main class="hero-layout">
+            <section class="hero-copy">
+                <p class="eyebrow">Fast, private, organized</p>
+                <h1>Share files with confidence, not clutter.</h1>
+                <p class="hero-text">
+                    Upload documents, control access, and send secure links from one calm workspace designed for simple team sharing.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="/register" class="primary-cta">Get Started</a>
+                    <a href="/login" class="secondary-cta">Sign In</a>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <strong>Private access</strong>
+                        <span>Keep uploads visible only to the people you choose.</span>
+                    </article>
+                    <article class="stat-card">
+                        <strong>One dashboard</strong>
+                        <span>Track your own files and everything shared with you in one place.</span>
+                    </article>
+                    <article class="stat-card">
+                        <strong>Public link option</strong>
+                        <span>Generate shareable file access when you need faster distribution.</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="hero-visual" aria-hidden="true">
+                <div class="glass-card primary-card">
+                    <p class="card-label">Workspace</p>
+                    <h2>Secure file flow</h2>
+                    <ul class="card-list">
+                        <li>Upload important files</li>
+                        <li>Share access with selected users</li>
+                        <li>Download from protected links</li>
+                    </ul>
+                </div>
+
+                <div class="glass-card floating-card">
+                    <p class="mini-label">Live actions</p>
+                    <div class="mini-row">
+                        <span class="dot"></span>
+                        <span>Encrypted uploads</span>
+                    </div>
+                    <div class="mini-row">
+                        <span class="dot"></span>
+                        <span>User-specific sharing</span>
+                    </div>
+                    <div class="mini-row">
+                        <span class="dot"></span>
+                        <span>Instant downloads</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

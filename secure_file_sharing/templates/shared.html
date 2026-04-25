@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Files</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="app-page">
+    <div class="app-shell">
+        <header class="app-header compact-header">
+            <div>
+                <p class="app-eyebrow">Shared access</p>
+                <h1>Files shared with you</h1>
+                <p class="header-copy">Everything another user has made available appears here.</p>
+            </div>
+            <div class="header-actions">
+                <a href="/dashboard" class="ghost-button">Back to Dashboard</a>
+            </div>
+        </header>
+
+        <section class="panel">
+            {% if files %}
+            <div class="file-list">
+                {% for file in files %}
+                <article class="file-card compact-card">
+                    <div>
+                        <h3>{{ file.filename }}</h3>
+                        <p>Ready for download from your shared workspace.</p>
+                    </div>
+                    <div class="card-actions">
+                        <a href="/download/{{ file.filename }}" class="action-chip">Download</a>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state soft-empty">
+                <h3>No shared files yet</h3>
+                <p>Come back later when another user shares something with you.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>

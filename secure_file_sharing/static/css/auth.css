@@ -1,0 +1,294 @@
+:root {
+    --bg: #f4f1eb;
+    --panel: rgba(255, 255, 255, 0.88);
+    --text: #171717;
+    --muted: #6f746d;
+    --line: #d8ddd4;
+    --accent: #3f6528;
+    --accent-dark: #314f1e;
+    --shadow: 0 22px 60px rgba(57, 76, 42, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Manrope", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(136, 170, 104, 0.14), transparent 34%),
+        linear-gradient(135deg, #f6f2eb 0%, #efebe3 100%);
+    padding: 24px;
+}
+
+.auth-shell {
+    min-height: calc(100vh - 48px);
+    max-width: 1260px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(430px, 1fr) 1.3fr;
+    background: rgba(255, 255, 255, 0.64);
+    border: 1px solid rgba(121, 137, 102, 0.18);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+}
+
+.auth-panel {
+    min-height: 760px;
+}
+
+.auth-form-panel {
+    background: var(--panel);
+    padding: 72px 68px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-copy {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.auth-copy h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    line-height: 1.02;
+    font-weight: 800;
+}
+
+.subcopy {
+    margin: 14px 0 0;
+    max-width: 440px;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.auth-alert {
+    margin-bottom: 18px;
+    border: 1px solid rgba(180, 74, 57, 0.18);
+    background: rgba(180, 74, 57, 0.08);
+    color: #8f3325;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+}
+
+.signup-form {
+    display: grid;
+    gap: 14px;
+}
+
+.signup-form label {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.signup-form input {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 15px 16px;
+    font: inherit;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signup-form input::placeholder {
+    color: #a3aa9b;
+}
+
+.signup-form input:focus {
+    outline: none;
+    border-color: rgba(63, 101, 40, 0.65);
+    box-shadow: 0 0 0 4px rgba(63, 101, 40, 0.12);
+}
+
+.checkbox-row {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.checkbox-row input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.checkbox-row a,
+.auth-footer a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.primary-button {
+    margin-top: 8px;
+    border: 0;
+    border-radius: 12px;
+    padding: 16px;
+    font: inherit;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent) 0%, #507c34 100%);
+    cursor: pointer;
+    box-shadow: 0 14px 30px rgba(63, 101, 40, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.primary-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 36px rgba(63, 101, 40, 0.26);
+    background: linear-gradient(135deg, var(--accent-dark) 0%, #466f2d 100%);
+}
+
+.divider {
+    margin: 28px 0 22px;
+    position: relative;
+    text-align: center;
+    color: #97a08f;
+    font-size: 0.86rem;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px solid rgba(151, 160, 143, 0.35);
+}
+
+.divider span {
+    position: relative;
+    background: var(--panel);
+    padding: 0 12px;
+}
+
+.social-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.social-button {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 13px 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font: inherit;
+    font-weight: 700;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.social-icon.google {
+    color: #fff;
+    background: linear-gradient(135deg, #4285f4 0%, #34a853 50%, #fbbc05 75%, #ea4335 100%);
+}
+
+.social-icon.apple {
+    color: #fff;
+    background: #111;
+}
+
+.auth-footer {
+    margin: 24px 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.96rem;
+}
+
+.auth-visual-panel {
+    position: relative;
+    background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)),
+        url("https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=1200&q=80") center center / cover no-repeat;
+}
+
+.auth-visual-panel::before,
+.auth-visual-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.auth-visual-panel::before {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28) 8%, transparent 8%, transparent 46%, rgba(255, 255, 255, 0.2) 46%, rgba(255, 255, 255, 0.2) 54%, transparent 54%),
+        linear-gradient(315deg, rgba(255, 255, 255, 0.24) 18%, transparent 18%, transparent 60%, rgba(255, 255, 255, 0.14) 60%);
+    mix-blend-mode: screen;
+}
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(245, 243, 237, 0.08), rgba(245, 243, 237, 0.18));
+}
+
+@media (max-width: 980px) {
+    body.auth-page {
+        padding: 16px;
+    }
+
+    .auth-shell {
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .auth-panel {
+        min-height: auto;
+    }
+
+    .auth-form-panel {
+        padding: 36px 24px;
+    }
+
+    .auth-visual-panel {
+        min-height: 320px;
+        order: -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .social-row {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-copy h1 {
+        font-size: 2.4rem;
+    }
+}

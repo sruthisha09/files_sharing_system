@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Files</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="app-page">
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="app-eyebrow">Workspace</p>
+                <h1>Upload a file</h1>
+            </div>
+            <div class="header-actions">
+                <a href="/dashboard" class="ghost-button">Dashboard</a>
+                <a href="/logout" class="ghost-button">Logout</a>
+            </div>
+        </header>
+
+        <main class="content-grid content-grid-single">
+            <section class="panel upload-panel">
+                <div class="section-heading">
+                    <h2>Add a new file</h2>
+                    <p>Choose a document and add it to your secure sharing workspace.</p>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data" class="upload-form">
+                    <label class="file-dropzone" for="file">
+                        <input id="file" type="file" name="file" required>
+                        <span class="dropzone-title">Choose a file to upload</span>
+                        <span class="dropzone-copy">Your file will be saved to your dashboard and available for sharing.</span>
+                    </label>
+                    <button type="submit" class="primary-button">Upload File</button>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-panel auth-form-panel">
+            <div class="auth-copy">
+                <p class="eyebrow">Create your workspace</p>
+                <h1>Get Started Now</h1>
+                <p class="subcopy">Create an account to upload, manage, and securely share files from one clean dashboard.</p>
+            </div>
+
+            {% if error %}
+            <div class="auth-alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="signup-form">
+                <label for="username">Name</label>
+                <input
+                    id="username"
+                    type="text"
+                    name="username"
+                    placeholder="Enter your name"
+                    value="{{ form_data.username if form_data else '' }}"
+                    required
+                >
+
+                <label for="email">Email address</label>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    value="{{ form_data.email if form_data else '' }}"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+
+                <label class="checkbox-row" for="terms">
+                    <input id="terms" type="checkbox" required>
+                    <span>I agree to the <a href="#">terms &amp; policy</a></span>
+                </label>
+
+                <button type="submit" class="primary-button">Signup</button>
+            </form>
+
+            <div class="divider"><span>Or</span></div>
+
+            <div class="social-row">
+                <button type="button" class="social-button">
+                    <span class="social-icon google">G</span>
+                    <span>Sign in with Google</span>
+                </button>
+                <button type="button" class="social-button">
+                    <span class="social-icon apple">A</span>
+                    <span>Sign in with Apple</span>
+                </button>
+            </div>
+
+            <p class="auth-footer">
+                Have an account?
+                <a href="/login">Sign In</a>
+            </p>
+        </section>
+
+        <aside class="auth-panel auth-visual-panel" aria-hidden="true">
+            <div class="visual-overlay"></div>
+        </aside>
+    </main>
+</body>
+</html>
